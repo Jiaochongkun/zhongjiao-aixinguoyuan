@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>怒江老窝崇仁村 · 中交爱心果园</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --apple-red: #c44536;
+            --apple-red-light: #e07a5f;
+            --apple-green: #5a7d5a;
+            --apple-green-light: #8fb58f;
+            --apple-green-dark: #3d5c3d;
+            --gold: #c8956c;
+            --gold-light: #e8c9a0;
+            --cream: #fef9f0;
+            --dark: #2c2416;
+            --text: #4a3f2e;
+            --text-light: #7a6f5e;
+            --shadow: rgba(44, 36, 22, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            color: var(--text);
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--apple-green); border-radius: 4px; }
+
+        .hero {
+            height: 100vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(42,60,30,0.6) 0%, rgba(90,50,30,0.5) 100%); z-index: 1;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('hero-bg.jpg');
+            background-size: cover; background-position: center;
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+        @keyframes slowZoom { from { transform: scale(1); } to { transform: scale(1.1); } }
+
+        .hero-content { position: relative; z-index: 2; text-align: center; color: white; max-width: 900px; padding: 0 20px; }
+        .hero-badge {
+            display: inline-block; padding: 8px 24px; border: 1px solid rgba(255,255,255,0.4); border-radius: 30px;
+            font-size: 14px; letter-spacing: 3px; margin-bottom: 30px; opacity: 0;
+            animation: fadeUp 1s ease 0.5s forwards; backdrop-filter: blur(5px);
+        }
+        .hero h1 {
+            font-family: 'Noto Serif SC', serif; font-size: 4rem; font-weight: 700; margin-bottom: 20px;
+            line-height: 1.2; opacity: 0; animation: fadeUp 1s ease 0.8s forwards;
+            text-shadow: 0 2px 30px rgba(0,0,0,0.3);
+        }
+        .hero .subtitle { font-size: 1.5rem; font-weight: 300; margin-bottom: 20px; opacity: 0; animation: fadeUp 1s ease 1.1s forwards; color: var(--gold-light); }
+        .hero-desc { font-size: 1.1rem; line-height: 1.8; opacity: 0; animation: fadeUp 1s ease 1.4s forwards; max-width: 700px; margin: 0 auto 40px; color: rgba(255,255,255,0.9); }
+
+        .scroll-indicator { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 2; opacity: 0; animation: fadeUp 1s ease 2s forwards; cursor: pointer; }
+        .scroll-indicator .mouse { width: 26px; height: 40px; border: 2px solid rgba(255,255,255,0.6); border-radius: 13px; position: relative; margin: 0 auto 10px; }
+        .scroll-indicator .mouse::after { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 4px; height: 8px; background: rgba(255,255,255,0.8); border-radius: 2px; animation: scrollMove 2s infinite; }
+        @keyframes scrollMove { 0%,100% { top: 8px; opacity: 1; } 50% { top: 20px; opacity: 0; } }
+        .scroll-indicator span { font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 2px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section { padding: 100px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-tag { display: inline-block; padding: 6px 18px; background: rgba(90,125,90,0.15); color: var(--apple-green-dark); border-radius: 20px; font-size: 13px; letter-spacing: 2px; margin-bottom: 15px; }
+        .section-title { font-family: 'Noto Serif SC', serif; font-size: 2.5rem; color: var(--dark); margin-bottom: 15px; }
+        .section-subtitle { color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+        .section-divider { width: 60px; height: 3px; background: linear-gradient(90deg, transparent, var(--apple-green), transparent); margin: 20px auto; }
+
+        .advantages { background: linear-gradient(180deg, var(--cream) 0%, #fff 100%); }
+        .advantage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .advantage-card {
+            background: white; border-radius: 20px; padding: 40px 30px; box-shadow: 0 10px 40px var(--shadow);
+            transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .advantage-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, var(--apple-green), var(--apple-red-light)); transform: scaleX(0); transition: transform 0.4s ease; }
+        .advantage-card:hover::before { transform: scaleX(1); }
+        .advantage-card:hover { transform: translateY(-10px); box-shadow: 0 20px 60px rgba(44,36,22,0.2); }
+        .advantage-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px; background: linear-gradient(135deg, var(--apple-green-light), var(--apple-green)); color: white; }
+        .advantage-card h3 { font-family: 'Noto Serif SC', serif; font-size: 1.3rem; color: var(--dark); margin-bottom: 12px; }
+        .advantage-card p { color: var(--text-light); line-height: 1.8; font-size: 0.95rem; }
+
+        .gallery { background: var(--dark); padding: 100px 20px; }
+        .gallery .section-title, .gallery .section-subtitle { color: white; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .gallery-item { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 1; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%); transition: opacity 0.3s; }
+        .gallery-item:hover::after { opacity: 0.8; }
+        .gallery-item .caption { position: absolute; bottom: 20px; left: 20px; right: 20px; color: white; z-index: 2; font-family: 'Noto Serif SC', serif; font-size: 1.1rem; transform: translateY(10px); opacity: 0; transition: all 0.3s ease; }
+        .gallery-item:hover .caption { transform: translateY(0); opacity: 1; }
+        .gallery-item.large { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+
+        .process { background: linear-gradient(180deg, #fff 0%, var(--cream) 100%); }
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+        .timeline::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--apple-green), var(--apple-red-light)); }
+        .timeline-item { display: flex; justify-content: flex-end; padding-right: 50%; position: relative; margin-bottom: 50px; opacity: 0; transform: translateX(-30px); transition: all 0.6s ease; }
+        .timeline-item.reveal { opacity: 1; transform: translateX(0); }
+        .timeline-item:nth-child(even) { justify-content: flex-start; padding-right: 0; padding-left: 50%; transform: translateX(30px); }
+        .timeline-item:nth-child(even).reveal { transform: translateX(0); }
+        .timeline-dot { position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; background: var(--apple-green); border: 4px solid white; box-shadow: 0 0 0 4px var(--apple-green-light); z-index: 2; }
+        .timeline-content { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 40px var(--shadow); max-width: 380px; position: relative; margin: 0 30px; }
+        .timeline-content::after { content: ''; position: absolute; top: 30px; width: 0; height: 0; border: 10px solid transparent; }
+        .timeline-item:nth-child(odd) .timeline-content::after { right: -20px; border-left-color: white; }
+        .timeline-item:nth-child(even) .timeline-content::after { left: -20px; border-right-color: white; }
+        .timeline-step { display: inline-block; width: 36px; height: 36px; line-height: 36px; text-align: center; background: linear-gradient(135deg, var(--apple-green), var(--apple-green-dark)); color: white; border-radius: 50%; font-weight: bold; font-size: 14px; margin-bottom: 12px; }
+        .timeline-content h3 { font-family: 'Noto Serif SC', serif; font-size: 1.2rem; color: var(--dark); margin-bottom: 10px; }
+        .timeline-content p { color: var(--text-light); font-size: 0.95rem; line-height: 1.8; }
+
+        .varieties { background: linear-gradient(180deg, var(--cream) 0%, #fff 100%); }
+        .variety-intro { text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--text-light); line-height: 1.8; font-size: 1.05rem; }
+        .variety-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .variety-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 40px var(--shadow); transition: all 0.4s ease; text-align: center; }
+        .variety-card:hover { transform: translateY(-8px); }
+        .variety-img { height: 160px; background-size: cover; background-position: center; position: relative; }
+        .variety-img::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to top, white, transparent); }
+        .variety-info { padding: 20px 25px 30px; }
+        .variety-tag { display: inline-block; padding: 4px 14px; border-radius: 12px; font-size: 12px; font-weight: 500; margin-bottom: 10px; }
+        .variety-tag.early { background: rgba(192,69,54,0.15); color: var(--apple-red); }
+        .variety-tag.late { background: rgba(90,125,90,0.15); color: var(--apple-green-dark); }
+        .variety-info h3 { font-family: 'Noto Serif SC', serif; font-size: 1.1rem; color: var(--dark); margin-bottom: 8px; }
+        .variety-info p { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+
+        .experience { background: linear-gradient(135deg, var(--apple-green-dark) 0%, var(--apple-green) 100%); color: white; padding: 100px 20px; }
+        .experience-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .experience-text .section-title { color: white; font-size: 2rem; }
+        .experience-text p { color: rgba(255,255,255,0.9); line-height: 1.8; margin-bottom: 20px; }
+        .experience-highlight { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 16px; padding: 30px; text-align: center; border: 1px solid rgba(255,255,255,0.2); }
+        .experience-highlight .number { font-family: 'Noto Serif SC', serif; font-size: 3.5rem; font-weight: 700; color: var(--gold-light); margin: 10px 0; }
+        .experience-highlight .label { font-size: 1rem; opacity: 0.9; }
+        .experience-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+        .stat-box { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .stat-box .number { font-size: 2rem; font-weight: 700; color: var(--gold-light); font-family: 'Noto Serif SC', serif; }
+        .stat-box .label { font-size: 0.85rem; opacity: 0.8; margin-top: 5px; }
+
+        .vision { position: relative; padding: 120px 20px; background: var(--cream); overflow: hidden; }
+        .vision::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(90,125,90,0.1) 0%, transparent 70%); }
+        .vision-content { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+        .vision-quote { font-family: 'Noto Serif SC', serif; font-size: 2rem; color: var(--dark); line-height: 1.8; margin-bottom: 30px; position: relative; }
+        .vision-quote::before, .vision-quote::after { font-size: 4rem; color: var(--apple-green); position: absolute; line-height: 1; }
+        .vision-quote::before { content: '"'; top: -20px; left: -40px; }
+        .vision-quote::after { content: '"'; bottom: -40px; right: -40px; }
+        .vision-content p { color: var(--text-light); line-height: 1.8; font-size: 1.05rem; }
+
+        footer { background: var(--dark); color: rgba(255,255,255,0.6); text-align: center; padding: 40px 20px; font-size: 0.9rem; }
+        footer .brand { font-family: 'Noto Serif SC', serif; font-size: 1.5rem; color: var(--gold-light); margin-bottom: 10px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; } .hero .subtitle { font-size: 1.1rem; } .section-title { font-size: 1.8rem; }
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(even) { justify-content: flex-start; padding-left: 50px; padding-right: 0; }
+            .timeline-dot { left: 20px; transform: none; }
+            .timeline-item .timeline-content::after, .timeline-item:nth-child(even) .timeline-content::after { left: -20px; right: auto; border-left-color: transparent; border-right-color: white; }
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-item.large { grid-column: span 2; grid-row: span 1; }
+            .experience-inner { grid-template-columns: 1fr; }
+            .vision-quote { font-size: 1.4rem; }
+            .vision-quote::before, .vision-quote::after { display: none; }
+        }
+
+        .petal { position: fixed; top: -10px; pointer-events: none; z-index: 9999; opacity: 0.8; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <section class="hero" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">云南 · 怒江 · 老窝镇 · 崇仁村</div>
+            <h1>中交爱心果园</h1>
+            <p class="subtitle">高海拔特色苹果绿色栽培示范基地</p>
+            <p class="hero-desc">
+                走进崇仁村上庄，一排排整齐划一的苹果树映入眼帘。水泥桩柱与钢丝连接，套袋果实挂满枝头，处处展现着科技的力量。
+                这里地处"三江并流"世界遗产核心区，海拔1900米，科学化种出的苹果清甜可口、回甘悠长。
+            </p>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('advantages')">
+            <div class="mouse"></div>
+            <span>向下探索</span>
+        </div>
+    </section>
+
+    <section class="section advantages" id="advantages">
+        <div class="section-header">
+            <div class="section-tag">CORE ADVANTAGES</div>
+            <h2 class="section-title">核心生态优势</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">三江并流核心区的高山生态，孕育清甜回甘的优质苹果</p>
+        </div>
+        <div class="advantage-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">🏔️</div>
+                <h3>三江并流核心区</h3>
+                <p>崇仁村地处"三江并流"世界遗产核心区，平均海拔1900米，年平均气温20℃，拥有独特的高山立体气候。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🌡️</div>
+                <h3>垂直立体气候</h3>
+                <p>垂直立体的气候条件，光照充足、昼夜温差大，使苹果糖分积累充分，口感清甜可口、回甘悠长。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🔬</div>
+                <h3>现代科技种植</h3>
+                <p>水泥桩柱与钢丝等间距架设，标准化管理；果实套袋保护，绿色高品质栽培，让果园披上现代服装。</p>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">🍎</div>
+                <h3>绿色品质认证</h3>
+                <p>按照怒江高海拔特色水果绿色高品质需求栽培，不使用有害农药，保证每一颗苹果生态健康、自然成熟。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <div class="section-header" style="margin-bottom: 50px;">
+            <div class="section-tag" style="background: rgba(255,255,255,0.15); color: var(--gold-light);">GALLERY</div>
+            <h2 class="section-title">果园生态 · 苹果飘香</h2>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">
+                走进中交爱心果园，感受高海拔苹果园的生态之美与丰收喜悦
+            </p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="gallery-orchard.jpg" alt="高山苹果园">
+                <div class="caption">崇仁村高山苹果园</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-apple-tree.jpg" alt="苹果树枝">
+                <div class="caption">枝头挂满苹果</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-mountain.jpg" alt="山水风光">
+                <div class="caption">怒江山水风光</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-apple-red.jpg" alt="新鲜苹果">
+                <div class="caption">色泽红润的苹果</div>
+            </div>
+            <div class="gallery-item">
+                <img src="gallery-picking.jpg" alt="采摘体验">
+                <div class="caption">田园采摘乐趣</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section process" id="process">
+        <div class="section-header">
+            <div class="section-tag">PLANTING PROCESS</div>
+            <h2 class="section-title">从种植到采摘全流程</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                2021年成立以来，标准化建园、精细化管护，打造高海拔绿色苹果示范基地
+            </p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">01</div>
+                    <h3>选址建园</h3>
+                    <p>依托崇仁村海拔1900米的垂直立体气候优势，选定"三江并流"核心区上庄地块，建设近43亩高标准苹果示范基地。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">02</div>
+                    <h3>桩柱架设</h3>
+                    <p>使用水泥桩柱和钢丝等间距连接，构建现代化果树支撑系统，让果园披上科技的现代服装，整齐划一。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">03</div>
+                    <h3>果实套袋</h3>
+                    <p>苹果幼果期进行专业套袋保护，有效防虫防病、促进着色，确保每一颗苹果表皮光滑、色泽艳丽。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">04</div>
+                    <h3>科学管护</h3>
+                    <p>全程绿色栽培管理，精准水肥、绿色防控，遵循自然规律，让苹果在自然环境中充分积累糖分与风味。</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-step">05</div>
+                    <h3>成熟采摘</h3>
+                    <p>待苹果从翠绿蜕变成艳丽色泽、果香沁人心脾时，统一采摘上市，保证最佳成熟度与口感品质。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section varieties" id="varieties">
+        <div class="section-header">
+            <div class="section-tag">APPLE VARIETIES</div>
+            <h2 class="section-title">九大特色苹果品种</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">
+                精选9个优质苹果品种，早熟品与中晚熟品科学搭配，满足多样化市场需求
+            </p>
+        </div>
+        <p class="variety-intro">
+            "中交爱心果园"按照怒江高海拔特色水果绿色高品质需求，精心种植9个特色苹果品种，涵盖早熟与中晚熟品类，目前已进入成熟采摘期。
+        </p>
+        <div class="variety-grid">
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-1.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag early">早熟品种</div>
+                    <h3>美味</h3>
+                    <p>口感香甜细腻，早熟上市，深受市场喜爱</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-2.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag early">早熟品种</div>
+                    <h3>大卫嘎拉</h3>
+                    <p>果型端正，色泽艳丽，脆甜多汁</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-3.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag early">早熟品种</div>
+                    <h3>米奇拉</h3>
+                    <p>特色早熟品种，风味独特，香气浓郁</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-4.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag early">早熟品种</div>
+                    <h3>嘎拉瓦</h3>
+                    <p>皮薄肉脆，糖度高，早熟优质</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-5.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag early">早熟品种</div>
+                    <h3>信农金</h3>
+                    <p>金黄色泽，清甜爽口，品质上乘</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-6.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag late">中晚熟品种</div>
+                    <h3>威海金</h3>
+                    <p>金黄透亮，果肉细腻，甜度极佳</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-7.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag late">中晚熟品种</div>
+                    <h3>秦脆</h3>
+                    <p>口感酥脆，汁多味甜，货架期长</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-8.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag late">中晚熟品种</div>
+                    <h3>啊兹泰克</h3>
+                    <p>异域风味，色泽独特，果香诱人</p>
+                </div>
+            </div>
+            <div class="variety-card">
+                <div class="variety-img" style="background-image: url('variety-9.jpg')"></div>
+                <div class="variety-info">
+                    <div class="variety-tag late">中晚熟品种</div>
+                    <h3>富士</h3>
+                    <p>经典优质品种，个大色艳，脆甜持久</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="experience" id="experience">
+        <div class="experience-inner">
+            <div class="experience-text">
+                <div class="section-tag" style="background: rgba(255,255,255,0.15); color: var(--gold-light); display: inline-block; margin-bottom: 15px;">PICKING EXPERIENCE</div>
+                <h2 class="section-title">田园采摘体验</h2>
+                <div class="section-divider" style="background: linear-gradient(90deg, transparent, var(--gold-light), transparent);"></div>
+                <p>
+                    周末、节假日，不妨带上家人、小孩，走进中交爱心果园，享受清新爽甜的苹果香和扣人心弦的田园画卷。
+                </p>
+                <p>
+                    亲手从枝头摘下一颗颗饱满圆润、色泽艳丽的苹果，在阳光下感受果实的动人光泽，
+                    品味来自怒江高山深处的自然馈赠，体验最纯粹的田园乐趣。
+                </p>
+            </div>
+            <div class="experience-highlight">
+                <div class="label">果园面积</div>
+                <div class="number">43<span style="font-size:1.5rem;">亩</span></div>
+                <div class="label">高海拔示范基地</div>
+                <div class="experience-stats">
+                    <div class="stat-box">
+                        <div class="number">9<span style="font-size:1rem;">种</span></div>
+                        <div class="label">特色品种</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">1900<span style="font-size:1rem;">m</span></div>
+                        <div class="label">平均海拔</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">20<span style="font-size:1rem;">℃</span></div>
+                        <div class="label">年均气温</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">5<span style="font-size:1rem;">种</span></div>
+                        <div class="label">早熟可摘</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="vision" id="vision">
+        <div class="vision-content">
+            <div class="section-tag">BRAND VISION</div>
+            <h2 class="section-title" style="margin-bottom: 30px;">品牌发展愿景</h2>
+            <div class="section-divider"></div>
+            <p class="vision-quote">
+                让怒江高海拔苹果走出大山，走向更广阔的市场
+            </p>
+            <p>
+                中交爱心果园将持续依托崇仁村"三江并流"核心区的生态优势，持续优化绿色栽培与科学管护流程，
+                全力打造高海拔特色水果绿色食品追溯基地，完善产品品质溯源体系，持续升级产品品质，
+                让每一颗苹果都成为怒江生态农产品的亮丽名片。
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="brand">中交爱心果园</div>
+        <p>怒江州泸水市老窝镇崇仁村</p>
+        <p style="margin-top: 10px; opacity: 0.6;">源自高海拔核心区的生态苹果 · 中交集团帮扶项目</p>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('reveal'); });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.timeline-item').forEach(item => observer.observe(item));
+
+        function createPetal() {
+            const petal = document.createElement('div'); petal.className = 'petal';
+            petal.innerHTML = '🌸'; petal.style.left = Math.random() * window.innerWidth + 'px';
+            petal.style.fontSize = (Math.random() * 15 + 10) + 'px'; petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.3; document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 3000);
+    </script>
+</body>
+</html>
